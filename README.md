@@ -229,7 +229,7 @@ Clips carry no watermark and are kept 7 days: download them.
 
 ## More models on the same key
 
-Seedance 2.5, Seedance 2.0, HappyWan and Kling 4.5: [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) · [happywan-api](https://github.com/loopling-ai/happywan-api) · [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api). The finished film from one brief: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
+Seedance 2.5, Seedance 2.0, HappyWan and Kling 4.5: [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) · [happywan-api](https://github.com/loopling-ai/happywan-api) · [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api). Studio 1, the finished film from one brief: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
 
 ---
 
