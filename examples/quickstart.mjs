@@ -1,0 +1,35 @@
+// Needs LOOPLING_API_KEY and Node 18 or later. Run: node examples/quickstart.mjs
+import fs from 'node:fs'
+
+const API = 'https://loopling.ai/v1/video/generations'
+const key = process.env.LOOPLING_API_KEY
+if (!key) throw new Error('Set LOOPLING_API_KEY first.')
+const headers = { Authorization: `Bearer ${key}` }
+
+// 1. Submit
+const res = await fetch(API, {
+  method: 'POST',
+  headers: { ...headers, 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    model: 'magi-2',
+    prompt: 'A lighthouse keeper climbs the spiral stair at dusk; the lamp wakes above him and the sea answers',
+    aspect_ratio: '16:9',
+    resolution: '1080p',
+    duration: 10,
+  }),
+})
+const generation = await res.json()
+if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
+
+// 2. Poll
+let gen
+for (;;) {
+  gen = await (await fetch(`${API}/${generation.id}`, { headers })).json()
+  if (gen.status === 'succeeded') break
+  if (gen.status === 'failed' || gen.status === 'cancelled') throw new Error(gen.error?.message ?? gen.status)
+  await new Promise((r) => setTimeout(r, 5000))
+}
+
+// 3. Download. The link is signed for 15 minutes.
+const file = await fetch(gen.video.url)
+await fs.promises.writeFile('lighthouse.mp4', Buffer.from(await file.arrayBuffer()))

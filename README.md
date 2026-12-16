@@ -1,0 +1,236 @@
+# MAGI-2 API
+
+**Sand.ai's model, at 1080p, every clip with sound.**
+MAGI-2 by REST API: a prompt, or a prompt with images and audio it follows, in; a 1080p MP4 out. One key, three calls.
+
+[Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/magi-2) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
+
+MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, pay as you go, sound included.
+
+## Made with MAGI-2
+
+<a href="https://loopling.ai/developers/models/magi-2"><img src="assets/magi-2-taxi-at-dusk.webp" width="640" alt="A woman in a taxi at dusk, holding back tears. Made with MAGI-2. Footage: Sand.ai"></a>
+
+**Tears in a taxi at dusk.** Made with MAGI-2. Footage: Sand.ai. It plays on the [MAGI-2 page](https://loopling.ai/developers/models/magi-2). Sand.ai published no prompt for it, so none is shown here. The still is Sand.ai's and is not covered by this repository's MIT license.
+
+## Price per second
+
+<!-- prices:start table models=magi-2 -->
+| Model | `model` | 1080p | Length |
+| --- | --- | ---: | --- |
+| MAGI-2 | `magi-2` | $0.0616 | 4–30 s |
+
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+<!-- prices:end -->
+
+A 5-second clip: <!-- prices:start clip5 model=magi-2 -->$0.31 at 1080p<!-- prices:end -->. An image or audio reference adds nothing.
+
+<!-- prices:start volume model=magi-2 -->
+| Paid top-ups in the last 30 days | Below list | 1080p |
+| --- | ---: | ---: |
+| Pay as you go | 23% | $0.0616 |
+| From $1,000 | 26% | $0.0592 |
+| From $5,000 | 29% | $0.0568 |
+
+MAGI-2, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+<!-- prices:end -->
+
+## At a glance
+
+| | MAGI-2 |
+| --- | --- |
+| `model` | `magi-2` |
+| Length | 4–30 s, whole seconds, one take |
+| Resolution | `1080p` only. Send it: it is the only one |
+| Frame | 25 fps |
+| Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
+| Starts from | Text, or text with references |
+| References | Up to 15: 10 images and 5 audio |
+| Prompt | Always required, up to 15,000 characters |
+| Sound | In every clip |
+
+## What it does not take
+
+- **No first or last frame.** `first_frame_url` is refused: send the image in `reference_image_urls` instead.
+- **No video references.** Images and audio only.
+- **No silent clips.** Leave `generate_audio` out, or send `true`: `false` is refused.
+- **No `adaptive` ratio.** Send one of the six fixed ratios (`unsupported_aspect_ratio`).
+- **No 480p, 720p or 4K.** `1080p` only.
+- **No `seed`.** Leave it out, or the call answers `unsupported_parameter`.
+- **No edit, no extend, no draft.** MAGI-2 renders new clips only.
+
+## Quickstart
+
+You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`.
+
+### curl
+
+```bash
+# 1. Submit and keep the id (jq reads the JSON).
+R=$(curl -s https://loopling.ai/v1/video/generations \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "magi-2",
+    "prompt": "A lighthouse keeper climbs the spiral stair at dusk; the lamp wakes above him and the sea answers",
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "duration": 10
+  }')
+ID=$(echo "$R" | jq -r '.id // empty')
+[ -n "$ID" ] || echo "$R"
+
+# 2. Poll every 5 seconds while it is queued or running.
+s=${ID:+queued}
+while [ "$s" = queued ] || [ "$s" = running ]; do
+  sleep 5
+  s=$(curl -s https://loopling.ai/v1/video/generations/$ID \
+    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r .status)
+done
+
+# 3. Download the MP4.
+[ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -o lighthouse.mp4
+```
+
+### Python
+
+```python
+import os
+import time
+
+import requests
+
+API = "https://loopling.ai/v1/video/generations"
+HEADERS = {"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"}
+
+# 1. Submit
+res = requests.post(
+    API,
+    headers=HEADERS,
+    json={
+        "model": "magi-2",
+        "prompt": "A lighthouse keeper climbs the spiral stair at dusk; the lamp wakes above him and the sea answers",
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "duration": 10,
+    },
+)
+res.raise_for_status()
+generation_id = res.json()["id"]
+
+# 2. Poll
+while True:
+    gen = requests.get(f"{API}/{generation_id}", headers=HEADERS).json()
+    if gen["status"] == "succeeded":
+        break
+    if gen["status"] in ("failed", "cancelled"):
+        raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
+    time.sleep(5)
+
+# 3. Download. The link is signed for 15 minutes.
+with open("lighthouse.mp4", "wb") as f:
+    f.write(requests.get(gen["video"]["url"]).content)
+```
+
+### Node
+
+Node 18 or later. No package to install.
+
+```javascript
+import fs from 'node:fs'
+
+const API = 'https://loopling.ai/v1/video/generations'
+const key = process.env.LOOPLING_API_KEY
+if (!key) throw new Error('Set LOOPLING_API_KEY first.')
+const headers = { Authorization: `Bearer ${key}` }
+
+// 1. Submit
+const res = await fetch(API, {
+  method: 'POST',
+  headers: { ...headers, 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    model: 'magi-2',
+    prompt: 'A lighthouse keeper climbs the spiral stair at dusk; the lamp wakes above him and the sea answers',
+    aspect_ratio: '16:9',
+    resolution: '1080p',
+    duration: 10,
+  }),
+})
+const generation = await res.json()
+if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
+
+// 2. Poll
+let gen
+for (;;) {
+  gen = await (await fetch(`${API}/${generation.id}`, { headers })).json()
+  if (gen.status === 'succeeded') break
+  if (gen.status === 'failed' || gen.status === 'cancelled') throw new Error(gen.error?.message ?? gen.status)
+  await new Promise((r) => setTimeout(r, 5000))
+}
+
+// 3. Download. The link is signed for 15 minutes.
+const file = await fetch(gen.video.url)
+await fs.promises.writeFile('lighthouse.mp4', Buffer.from(await file.arrayBuffer()))
+```
+
+### Images and audio it follows, in Python
+
+Up to 10 images and 5 audio files, each a public `http` or `https` URL. Name them from the prompt: "the first image", "the track".
+
+```python
+import os
+
+import requests
+
+res = requests.post(
+    "https://loopling.ai/v1/video/generations",
+    headers={"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"},
+    json={
+        "model": "magi-2",
+        "prompt": "The dancer in the first image crosses the empty theatre in the second, in time with the track",
+        "reference_image_urls": ["https://example.com/dancer.png", "https://example.com/theatre.png"],
+        "reference_audio_urls": ["https://example.com/track.mp3"],
+        "aspect_ratio": "9:16",
+        "resolution": "1080p",
+        "duration": 8,
+    },
+)
+res.raise_for_status()
+print(res.json()["id"])  # poll it as in the quickstart
+```
+
+## Examples
+
+The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.py`](examples/quickstart.py), [`quickstart.mjs`](examples/quickstart.mjs) and [`references_to_video.py`](examples/references_to_video.py).
+
+## Questions
+
+**What does the MAGI-2 API cost per second?**
+Pay as you go, MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included. Only the clip's own seconds are billed: its image and audio references add nothing.
+
+**Can MAGI-2 start from an image?**
+Yes, as a reference: send it in `reference_image_urls` and say in the prompt what it is. `first_frame_url` is refused.
+
+**Which resolutions does MAGI-2 render?**
+`1080p` only, at 25 fps, in six fixed aspect ratios from `21:9` to `9:16`.
+
+**How long can a MAGI-2 clip be?**
+4 to 30 seconds, in whole seconds. Send the length as `duration`.
+
+## What you don't pay for
+
+- A failed generation. It reads `failed` with `ink_charged: 0`.
+- A deposit or a processing fee.
+- Credit that expires. Yours doesn't.
+
+Clips carry no watermark and are kept 7 days: download them.
+
+## More models on the same key
+
+Seedance 2.5, Seedance 2.0, HappyWan and Kling 4.5: [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) · [happywan-api](https://github.com/loopling-ai/happywan-api) · [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api). The finished film from one brief: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
+
+---
+
+loopling is an independent API provider, not affiliated with the models' makers.
