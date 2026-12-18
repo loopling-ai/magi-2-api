@@ -46,7 +46,7 @@ MAGI-2, US dollars per second. Rates by what the account paid in top-ups in the 
 | Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
 | Starts from | Text, or text with references |
 | References | Up to 20: 10 images, 5 videos and 5 audio. Each video or sound 2–30 s; videos 30 s in all and at most twice the clip's length, audio 30 s in all |
-| Prompt | Always required, up to 15,000 characters |
+| Prompt | Always required, up to <!-- prices:start chars model=magi-2 -->15,000<!-- prices:end --> characters |
 | Sound | In every clip |
 
 ## What it does not take
