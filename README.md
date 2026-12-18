@@ -180,7 +180,7 @@ await fs.promises.writeFile('lighthouse.mp4', Buffer.from(await file.arrayBuffer
 
 ### Images and audio it follows, in Python
 
-Up to 10 images, 5 videos and 5 audio files, each a public `http` or `https` URL. Name them from the prompt: "the first image", "the track".
+Up to 10 images, 5 videos and 5 audio files, each a public `http` or `https` URL. Name them from the prompt: "the first image", "the recording".
 
 ```python
 import os
@@ -192,17 +192,22 @@ res = requests.post(
     headers={"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"},
     json={
         "model": "magi-2",
-        "prompt": "The dancer in the first image crosses the empty theatre in the second, in time with the track",
-        "reference_image_urls": ["https://example.com/dancer.png", "https://example.com/theatre.png"],
-        "reference_audio_urls": ["https://example.com/track.mp3"],
-        "aspect_ratio": "9:16",
+        "prompt": "The woman in the first image looks up through the taxi window as the hot-air balloon in the second rises over the street, its burner roaring as in the recording",
+        "reference_image_urls": [
+            "https://raw.githubusercontent.com/loopling-ai/magi-2-api/main/assets/magi-2-taxi-at-dusk.webp",
+            "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp",
+        ],
+        "reference_audio_urls": ["https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/burner-and-gulls.mp3"],
+        "aspect_ratio": "16:9",
         "resolution": "1080p",
-        "duration": 8,
+        "duration": 5,
     },
 )
 res.raise_for_status()
 print(res.json()["id"])  # poll it as in the quickstart
 ```
+
+As pasted, 5 seconds at 1080p: <!-- prices:start cost model=magi-2 resolution=1080p seconds=5 -->$0.31<!-- prices:end -->. The two images and the sound are files we host; put your own links in their place.
 
 ## Examples
 
