@@ -41,11 +41,11 @@ MAGI-2, US dollars per second. Rates by what the account paid in top-ups in the 
 | --- | --- |
 | `model` | `magi-2` |
 | Length | 4–30 s, whole seconds, one take |
-| Resolution | `1080p` only. Send it: it is the only one |
+| Resolution | `1080p` only (also when you leave it out) |
 | Frame | 25 fps |
 | Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
 | Starts from | Text, or text with references |
-| References | Up to 20: 10 images, 5 videos and 5 audio. Each video or sound 2–30 s, 30 s in all; videos together at most twice the clip's length |
+| References | Up to 20: 10 images, 5 videos and 5 audio. Each video or sound 2–30 s; videos 30 s in all and at most twice the clip's length, audio 30 s in all |
 | Prompt | Always required, up to 15,000 characters |
 | Sound | In every clip |
 
@@ -83,13 +83,14 @@ s=${ID:+queued}
 while [ "$s" = queued ] || [ "$s" = running ]; do
   sleep 5
   s=$(curl -s https://loopling.ai/v1/video/generations/$ID \
-    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r .status)
+    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r '.status // .error.message')
 done
 
-# 3. Download the MP4.
+# 3. Download the MP4, or say how it ended.
 [ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -o lighthouse.mp4
+[ -z "$ID" ] || [ "$s" = succeeded ] || echo "Generation $ID ended: $s"
 ```
 
 ### Python
@@ -120,7 +121,9 @@ generation_id = res.json()["id"]
 
 # 2. Poll
 while True:
-    gen = requests.get(f"{API}/{generation_id}", headers=HEADERS).json()
+    poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    poll.raise_for_status()
+    gen = poll.json()
     if gen["status"] == "succeeded":
         break
     if gen["status"] in ("failed", "cancelled"):
@@ -162,7 +165,9 @@ if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
 // 2. Poll
 let gen
 for (;;) {
-  gen = await (await fetch(`${API}/${generation.id}`, { headers })).json()
+  const poll = await fetch(`${API}/${generation.id}`, { headers })
+  gen = await poll.json()
+  if (!poll.ok) throw new Error(gen.error?.message ?? `HTTP ${poll.status}`)
   if (gen.status === 'succeeded') break
   if (gen.status === 'failed' || gen.status === 'cancelled') throw new Error(gen.error?.message ?? gen.status)
   await new Promise((r) => setTimeout(r, 5000))
