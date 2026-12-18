@@ -1,6 +1,6 @@
 """MAGI-2 from images and audio it follows. Needs LOOPLING_API_KEY and the requests package.
 
-Up to 10 images and 5 audio files, each a public http(s) URL. MAGI-2 takes no first frame:
+Up to 10 images, 5 videos and 5 audio files, each a public http(s) URL. MAGI-2 takes no first frame:
 an image goes in as a reference, and the prompt says what it is.
 """
 import os
