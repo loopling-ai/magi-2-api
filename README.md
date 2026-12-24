@@ -13,7 +13,7 @@ MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follo
 
 **Tears in a taxi at dusk.** Made with MAGI-2. Footage: Sand.ai. It plays on the [MAGI-2 page](https://loopling.ai/developers/models/magi-2). Sand.ai published no prompt for it, so none is shown here. The still is Sand.ai's and is not covered by this repository's MIT license.
 
-## Price per second
+## MAGI-2 API price per second
 
 <!-- prices:start table models=magi-2 -->
 | Model | `model` | 1080p | Length |
@@ -215,17 +215,53 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ## Questions
 
-**What does the MAGI-2 API cost per second?**
+### What is MAGI-2?
+
+MAGI-2 is Sand.ai's video model. It turns text, or text with up to 20 references, into one take of 4–30 seconds at 1080p, always with sound. On the loopling API, its model id is `magi-2`.
+
+### What does the MAGI-2 API cost per second?
+
 Pay as you go, MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included. Only the clip's own seconds are billed: its image and audio references add nothing, and with a reference video they cost <!-- prices:start line model=magi-2 rate=with_video -->$0.0736 a second at 1080p<!-- prices:end -->.
 
-**Can MAGI-2 start from an image?**
+### What is the lowest MAGI-2 API price on loopling?
+
+<!-- prices:start below model=magi-2 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=magi-2 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=magi-2 -->23%<!-- prices:end -->. Every size at every rate: [the price table](#magi-2-api-price-per-second).
+
+### What does a 5-second, 10-second or 30-second MAGI-2 video cost?
+
+A 5-second clip costs <!-- prices:start clip model=magi-2 seconds=5 -->$0.31 at 1080p<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=magi-2 seconds=10 -->$0.62 at 1080p<!-- prices:end -->. A 30-second clip costs <!-- prices:start clip model=magi-2 seconds=30 -->$1.85 at 1080p<!-- prices:end -->. Pay as you go.
+
+### What does $10 buy?
+
+About <!-- prices:start buys model=magi-2 usd=10 -->162 seconds at 1080p<!-- prices:end -->. $10 is the smallest top-up.
+
+### How do I get a MAGI-2 API key?
+
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "magi-2"` to `POST /v1/video/generations`. Step by step: [MAGI-2 API access](https://loopling.ai/developers/guides/magi-2-api-access).
+
+### Can MAGI-2 start from an image?
+
 Yes, as a reference: send it in `reference_image_urls` and say in the prompt what it is. `first_frame_url` is refused.
 
-**Which resolutions does MAGI-2 render?**
+### Which resolutions does MAGI-2 render?
+
 `1080p` only, at 25 fps, in six fixed aspect ratios from `21:9` to `9:16`.
 
-**How long can a MAGI-2 clip be?**
+### How long can a MAGI-2 clip be?
+
 4 to 30 seconds, in whole seconds. Send the length as `duration`.
+
+### Can I turn the sound off?
+
+No. Every MAGI-2 clip has sound, and `generate_audio: false` is refused.
+
+### Can MAGI-2 edit or extend a clip?
+
+No. It makes new clips only. Seedance 2.6 does both, on the same key: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
+
+### Can I call MAGI-2 from Python or ComfyUI?
+
+Yes. From Python, send `POST /v1/video/generations` with `"model": "magi-2"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `magi-2` in their model dropdown and run on the same API key.
 
 ## What you don't pay for
 
@@ -247,12 +283,12 @@ Clips carry no watermark and are kept until you delete them.
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
 | Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 
 All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [Studio 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
