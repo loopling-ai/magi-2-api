@@ -1,11 +1,11 @@
 # MAGI-2 API
 
+MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, pay as you go, sound included. 23% below official pay as you go, 29% from $5,000 of top-ups in 30 days.
+
 **Sand.ai's model, at 1080p, every clip with sound.**
 MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follows, in; a 1080p MP4 out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/magi-2) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
-
-MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, pay as you go, sound included.
 
 ## Made with MAGI-2
 
@@ -130,7 +130,7 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-# 3. Download. The link is signed for 15 minutes.
+# 3. Download. The link is valid for 7 days.
 with open("lighthouse.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
 ```
@@ -173,7 +173,7 @@ for (;;) {
   await new Promise((r) => setTimeout(r, 5000))
 }
 
-// 3. Download. The link is signed for 15 minutes.
+// 3. Download. The link is valid for 7 days.
 const file = await fetch(gen.video.url)
 await fs.promises.writeFile('lighthouse.mp4', Buffer.from(await file.arrayBuffer()))
 ```
@@ -233,7 +233,7 @@ Yes, as a reference: send it in `reference_image_urls` and say in the prompt wha
 - A deposit or a processing fee.
 - Credit that expires. Yours doesn't.
 
-Clips carry no watermark and are kept 7 days: download them.
+Clips carry no watermark and are kept until you delete them.
 
 ## Same key, other models
 
