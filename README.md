@@ -265,6 +265,10 @@ No. It makes new clips only. Seedance 2.6 does both, on the same key: [seedance-
 
 Yes. From Python, send `POST /v1/video/generations` with `"model": "magi-2"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `magi-2` in their model dropdown and run on the same API key.
 
+### Is MAGI-2 on OpenRouter?
+
+It was not in OpenRouter's list of video models on December 25, 2026. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "magi-2"`. [The three lines to change](https://github.com/loopling-ai/openai-compatible-video-api#from-openrouter-the-same-request).
+
 ## What you don't pay for
 
 - A failed generation. It reads `failed` with `ink_charged: 0`.
