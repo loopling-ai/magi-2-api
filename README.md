@@ -35,6 +35,8 @@ A 5-second clip: <!-- prices:start clip5 model=magi-2 -->$0.31 at 1080p<!-- pric
 MAGI-2, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
 
+What a video costs, from 5 seconds to a minute, and the official price per second beside ours: [MAGI-2 API pricing](https://loopling.ai/developers/guides/magi-2-api-pricing).
+
 ## At a glance
 
 | | MAGI-2 |
