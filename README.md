@@ -227,7 +227,7 @@ Pay as you go, MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a sec
 
 ### What is the lowest MAGI-2 API price on loopling?
 
-It is <!-- prices:start below model=magi-2 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=magi-2 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=magi-2 -->23%<!-- prices:end -->. Every size at every rate: [the price table](#magi-2-api-price-per-second).
+It is <!-- prices:start below model=magi-2 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=magi-2 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=magi-2 -->23%<!-- prices:end -->. That is without a reference video; with one, the gap to the official price is smaller. Every size at every rate: [the price table](#magi-2-api-price-per-second).
 
 ### What does a 5-second, 10-second or 30-second MAGI-2 video cost?
 
