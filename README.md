@@ -20,7 +20,7 @@ MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follo
 | --- | --- | ---: | --- |
 | MAGI-2 | `magi-2` | $0.0616 | 4–30 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=magi-2 -->$0.31 at 1080p<!-- prices:end -->. An image or audio reference adds nothing. With a reference video, the clip costs <!-- prices:start line model=magi-2 rate=with_video -->$0.0736 a second at 1080p<!-- prices:end -->; the reference's own seconds are not billed.
@@ -32,7 +32,7 @@ A 5-second clip: <!-- prices:start clip5 model=magi-2 -->$0.31 at 1080p<!-- pric
 | From $1,000 | 26% | $0.0592 |
 | From $5,000 | 29% | $0.0568 |
 
-MAGI-2, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
+MAGI-2, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
 <!-- prices:end -->
 
 What a video costs, from 5 seconds to a minute, and the official price per second beside ours: [MAGI-2 API pricing](https://loopling.ai/developers/guides/magi-2-api-pricing).
@@ -267,7 +267,11 @@ Yes. From Python, send `POST /v1/video/generations` with `"model": "magi-2"` and
 
 ### Is MAGI-2 on OpenRouter?
 
-It was not in OpenRouter's list of video models on December 25, 2026. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "magi-2"`. [The three lines to change](https://github.com/loopling-ai/openai-compatible-video-api#from-openrouter-the-same-request).
+It was not in OpenRouter's list of video models on December 25, 2026. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "magi-2"`. [Step by step](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/openrouter-video-generation-alternative.md).
+
+### Can I keep my fal code with MAGI-2?
+
+Yes. Change the address and the key. The model keeps its name. [From fal](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/fal-ai-alternative-for-video-generation.md)
 
 ## What you don't pay for
 
@@ -296,7 +300,7 @@ Clips carry no watermark and are kept until you delete them.
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
 <!-- prices:end -->
 
 Images on the same key: Google's Nano Banana 3, from a prompt or up to 14 images of yours, at 1K or 2K: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).
