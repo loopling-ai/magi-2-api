@@ -1,6 +1,6 @@
 # MAGI-2 API
 
-MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, pay as you go, sound included. 23% below official pay as you go, 29% from $5,000 of top-ups in 30 days.
+MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included: <!-- prices:start below model=magi-2 -->23%<!-- prices:end --> below Sand.ai's own real-time price.
 
 **Sand.ai's model, at 1080p, every clip with sound.**
 MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follows, in; a 1080p MP4 out. One key, three calls.
@@ -15,25 +15,15 @@ MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follo
 
 ## MAGI-2 API price per second
 
-<!-- prices:start table models=magi-2 -->
-| Model | `model` | 1080p | Length |
-| --- | --- | ---: | --- |
-| MAGI-2 | `magi-2` | $0.0616 | 4–30 s |
+<!-- prices:start official models=magi-2 -->
+| Model | Resolution | Official price | loopling | Below official |
+| --- | --- | ---: | ---: | ---: |
+| MAGI-2 | 1080p | $0.0800 | $0.0616 | 23% |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices from the makers' own pages, read December 27, 2026.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=magi-2 -->$0.31 at 1080p<!-- prices:end -->. An image or audio reference adds nothing. With a reference video, the clip costs <!-- prices:start line model=magi-2 rate=with_video -->$0.0736 a second at 1080p<!-- prices:end -->; the reference's own seconds are not billed.
-
-<!-- prices:start volume model=magi-2 -->
-| Paid top-ups in the last 30 days | Below list | 1080p |
-| --- | ---: | ---: |
-| Pay as you go | 23% | $0.0616 |
-| From $1,000 | 26% | $0.0592 |
-| From $5,000 | 29% | $0.0568 |
-
-MAGI-2, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
-<!-- prices:end -->
 
 What a video costs, from 5 seconds to a minute, and the official price per second beside ours: [MAGI-2 API pricing](https://loopling.ai/developers/guides/magi-2-api-pricing).
 
@@ -236,15 +226,15 @@ MAGI-2 is Sand.ai's video model. It turns text, or text with up to 20 references
 
 ### What does the MAGI-2 API cost per second?
 
-Pay as you go, MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included. Only the clip's own seconds are billed: its image and audio references add nothing, and with a reference video they cost <!-- prices:start line model=magi-2 rate=with_video -->$0.0736 a second at 1080p<!-- prices:end -->.
+MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included. Only the clip's own seconds are billed: its image and audio references add nothing, and with a reference video they cost <!-- prices:start line model=magi-2 rate=with_video -->$0.0736 a second at 1080p<!-- prices:end -->.
 
-### What is the lowest MAGI-2 API price on loopling?
+### How much below the official price is MAGI-2 on loopling?
 
-It is <!-- prices:start below model=magi-2 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=magi-2 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=magi-2 -->23%<!-- prices:end -->. That is without a reference video; with one, the gap to the official price is smaller. Every size at every rate: [the price table](#magi-2-api-price-per-second).
+<!-- prices:start below model=magi-2 -->23%<!-- prices:end --> below Sand.ai's real-time price, without a reference video: [both prices side by side](#magi-2-api-price-per-second). With one, the gap is smaller.
 
 ### What does a 5-second, 10-second or 30-second MAGI-2 video cost?
 
-A 5-second clip costs <!-- prices:start clip model=magi-2 seconds=5 -->$0.31 at 1080p<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=magi-2 seconds=10 -->$0.62 at 1080p<!-- prices:end -->. A 30-second clip costs <!-- prices:start clip model=magi-2 seconds=30 -->$1.85 at 1080p<!-- prices:end -->. Pay as you go.
+A 5-second clip costs <!-- prices:start clip model=magi-2 seconds=5 -->$0.31 at 1080p<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=magi-2 seconds=10 -->$0.62 at 1080p<!-- prices:end -->. A 30-second clip costs <!-- prices:start clip model=magi-2 seconds=30 -->$1.85 at 1080p<!-- prices:end -->.
 
 ### What does $10 buy?
 
