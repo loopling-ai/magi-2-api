@@ -1,6 +1,6 @@
-# MAGI-2 API
+# MAGI-2.5 API and MAGI-2 API
 
-MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included: <!-- prices:start below model=magi-2 -->23%<!-- prices:end --> below Sand.ai's own real-time price.
+MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included: <!-- prices:start below model=magi-2 -->23%<!-- prices:end --> below Sand.ai's own real-time price. MAGI-2.5 costs <!-- prices:start line model=magi-2.5 -->$0.0770 a second at 1080p<!-- prices:end -->, on the same key.
 
 **Sand.ai's model, at 1080p, every clip with sound.**
 MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follows, in; a 1080p MP4 out. One key, three calls.
@@ -13,6 +13,18 @@ MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follo
 
 **Tears in a taxi at dusk.** Made with MAGI-2. Footage: Sand.ai. It plays on the [MAGI-2 page](https://loopling.ai/developers/models/magi-2). Sand.ai published no prompt for it, so none is shown here. The still is Sand.ai's and is not covered by this repository's MIT license.
 
+## MAGI-2.5 or MAGI-2: what differs?
+
+| | MAGI-2.5 | MAGI-2 |
+| --- | --- | --- |
+| `model` | `magi-2.5` | `magi-2` |
+| Per second at 1080p | <!-- prices:start rate model=magi-2.5 resolution=1080p -->$0.0770<!-- prices:end --> | <!-- prices:start rate model=magi-2 resolution=1080p -->$0.0616<!-- prices:end --> |
+| Per second with a reference video | <!-- prices:start line model=magi-2.5 rate=with_video -->$0.0920 a second at 1080p<!-- prices:end --> | <!-- prices:start line model=magi-2 rate=with_video -->$0.0736 a second at 1080p<!-- prices:end --> |
+| References in one clip | Up to 70: 50 images, 10 videos and 10 audio | Up to 20: 10 images, 5 videos and 5 audio |
+| Every price and limit | [MAGI-2.5](https://loopling.ai/developers/models/magi-2.5) | [MAGI-2](https://loopling.ai/developers/models/magi-2) |
+
+Both make clips of 4–30 seconds at 1080p, always with sound, from text or from references. Neither takes a first or last frame. The code below runs on both: send `"model": "magi-2.5"` in place of `"model": "magi-2"`.
+
 ## MAGI-2 API price per second
 
 <!-- prices:start official models=magi-2 -->
@@ -20,7 +32,7 @@ MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follo
 | --- | --- | ---: | ---: | ---: |
 | MAGI-2 | 1080p | $0.0800 | $0.0616 | 23% |
 
-US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices from the makers' own pages, read December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026; the official prices from the makers' own pages, read December 27, 2026.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=magi-2 -->$0.31 at 1080p<!-- prices:end -->. An image or audio reference adds nothing. With a reference video, the clip costs <!-- prices:start line model=magi-2 rate=with_video -->$0.0736 a second at 1080p<!-- prices:end -->; the reference's own seconds are not billed.
@@ -220,6 +232,10 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ## Questions
 
+### Is there a MAGI-2.5 API?
+
+Yes. On the loopling API its model id is `magi-2.5`, at <!-- prices:start line model=magi-2.5 -->$0.0770 a second at 1080p<!-- prices:end -->, sound included. No waitlist and no contract. Step by step: [MAGI-2.5 API access](https://loopling.ai/developers/guides/magi-2.5-api-access). What a clip costs, from 5 to 30 seconds: [MAGI-2.5 API pricing](https://loopling.ai/developers/guides/magi-2.5-api-pricing).
+
 ### What is MAGI-2?
 
 MAGI-2 is Sand.ai's video model. It turns text, or text with up to 20 references, into one take of 4–30 seconds at 1080p, always with sound. On the loopling API, its model id is `magi-2`.
@@ -289,6 +305,7 @@ Clips carry no watermark and are kept until you delete them.
 <!-- prices:start siblings self=magi-2 -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
+| MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Seedance 2.6 | `seedance-2.6` | $0.1690 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
@@ -303,7 +320,7 @@ Clips carry no watermark and are kept until you delete them.
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
 <!-- prices:end -->
 
 Images on the same key: Google's Nano Banana 3, from a prompt or up to 14 images of yours, at 1K or 2K: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).
