@@ -1,6 +1,6 @@
 # MAGI-2.5 API and MAGI-2 API
 
-MAGI-2 costs <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included: <!-- prices:start below model=magi-2 -->23%<!-- prices:end --> below Sand.ai's own real-time price. MAGI-2.5 costs <!-- prices:start line model=magi-2.5 -->$0.0770 a second at 1080p<!-- prices:end -->, on the same key.
+loopling sells the MAGI-2 API pay as you go, with no subscription: <!-- prices:start line model=magi-2 -->$0.0616 a second at 1080p<!-- prices:end -->, sound included, <!-- prices:start below model=magi-2 -->23%<!-- prices:end --> below Sand.ai's own real-time price. MAGI-2.5 costs <!-- prices:start line model=magi-2.5 -->$0.0770 a second at 1080p<!-- prices:end -->, on the same key.
 
 **Sand.ai's model, at 1080p, every clip with sound.**
 MAGI-2 by REST API: a prompt, or a prompt with images, videos and audio it follows, in; a 1080p MP4 out. One key, three calls.
